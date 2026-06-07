@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="no" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julie Ruud — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161d;
+    --surface2: #1a1e28;
+    --border: #252a38;
+    --accent: #c8a96e;
+    --accent2: #4e8cff;
+    --text: #e8e4dc;
+    --muted: #6b7280;
+    --subtle: #9ca3af;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ——— NAV ——— */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    height: 64px;
+    background: rgba(13,15,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links li a, .nav-links li button {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 2px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .nav-links li a:hover, .nav-links li button:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .nav-links li a.active, .nav-links li button.active {
+    color: var(--accent);
+    background: rgba(200,169,110,0.08);
+  }
+
+  .nav-cv {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,169,110,0.4);
+    padding: 8px 20px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cv:hover { background: rgba(200,169,110,0.1); }
+
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-left: 16px;
+  }
+
+  .lang-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    color: var(--muted);
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-right: 1px solid var(--border);
+  }
+
+  .lang-btn:last-child { border-right: none; }
+
+  .lang-btn.active {
+    background: rgba(200,169,110,0.12);
+    color: var(--accent);
+  }
+
+  .lang-btn:hover:not(.active) {
+    color: var(--text);
+    background: var(--surface2);
+  }
+
+  /* ——— PAGES ——— */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 64px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .page.active { display: block; }
+
+  /* ——— HOME ——— */
+  .home-hero {
+    min-height: calc(100vh - 64px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .home-left {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .home-right {
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .home-right-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.07) 0%, transparent 70%);
+    top: 20%;
+    left: 30%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .home-right-content {
+    padding: 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+
+  h1.name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+
+  h1.name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .title-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--subtle);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.3s forwards;
+  }
+
+  .bio {
+    font-size: 15px;
+    color: var(--subtle);
+    max-width: 420px;
+    line-height: 1.9;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.4s forwards;
+  }
+
+  .home-ctas {
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.5s forwards;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 14px 28px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: opacity 0.2s;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: none;
+    color: var(--subtle);
+    border: 1px solid var(--border);
+    padding: 14px 28px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--subtle); color: var(--text); }
+
+  /* Skills sidebar */
+  .skills-sidebar {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.6s forwards;
+  }
+
+  .skill-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--subtle);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .contact-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .contact-item a, .contact-item span {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--subtle);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item a:hover { color: var(--accent); }
+
+  /* ——— ABOUT ——— */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 0;
+    min-height: calc(100vh - 64px);
+  }
+
+  .about-left {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 80px 60px;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .about-left::after {
+    content: 'JR';
+    position: absolute;
+    bottom: -40px;
+    right: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .about-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .about-name em { font-style: italic; color: var(--accent); }
+
+  .about-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .about-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .about-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .about-contact-item a, .about-contact-item span {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--subtle);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .about-contact-item a:hover { color: var(--accent); }
+
+  .about-right {
+    padding: 80px 60px;
+    overflow-y: auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-section { margin-bottom: 64px; }
+
+  .about-bio-text {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--subtle);
+    margin-bottom: 16px;
+  }
+
+  /* Timeline / Experience */
+  .exp-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .exp-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-left: 24px;
+  }
+
+  .exp-org {
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .exp-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* Education */
+  .edu-item {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .edu-item:last-child { border-bottom: none; }
+
+  .edu-degree {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .edu-school {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .edu-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .edu-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* Skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .skills-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 4px;
+  }
+
+  .skills-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-pill {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--subtle);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* ——— PROJECTS ——— */
+  .projects-header {
+    padding: 80px 60px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .projects-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--text);
+    margin-top: 12px;
+  }
+
+  .projects-list {
+    padding: 0 60px 80px;
+  }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px 120px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 32px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin: 0 -60px;
+    padding: 28px 60px;
+  }
+
+  .project-row:hover { background: var(--surface); }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--border);
+  }
+
+  .project-info {}
+
+  .project-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .project-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .project-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .project-arrow {
+    font-size: 18px;
+    color: var(--muted);
+    text-align: right;
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .project-row:hover .project-arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+
+  .project-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ——— PROJECT DETAIL ——— */
+  #page-project-detail {
+    display: none;
+  }
+
+  #page-project-detail.active {
+    display: block;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 80px 60px 0;
+    transition: color 0.2s;
+  }
+
+  .back-btn:hover { color: var(--text); }
+
+  /* ——— ANIMATIONS ——— */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ——— RESPONSIVE ——— */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .home-hero { grid-template-columns: 1fr; }
+    .home-right { display: none; }
+    .home-left { padding: 48px 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-left { position: relative; height: auto; padding: 48px 24px; }
+    .about-right { padding: 48px 24px; }
+    .projects-header, .projects-list { padding-left: 24px; padding-right: 24px; }
+    .project-row { grid-template-columns: 40px 1fr; margin: 0 -24px; padding: 20px 24px; }
+    .project-tags, .project-year { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')" href="#">Julie <span>Ruud</span></a>
+  <ul class="nav-links">
+    <li><button onclick="showPage('home')" id="nav-home" class="active"><span data-no="Hjem" data-en="Home">Hjem</span></button></li>
+    <li><button onclick="showPage('about')" id="nav-about"><span data-no="Om meg" data-en="About">Om meg</span></button></li>
+    <li><button onclick="showPage('projects')" id="nav-projects"><span data-no="Prosjekter" data-en="Projects">Prosjekter</span></button></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="lang-no" onclick="setLang('no')">NO</button>
+      <button class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
+    </div>
+    <a class="nav-cv" href="#" onclick="alert('Last opp CV-filen din her!')"><span data-no="Last ned CV" data-en="Download CV">Last ned CV</span></a>
+  </div>
+</nav>
+
+<!-- ============ HOME PAGE ============ -->
+<div id="page-home" class="page active">
+  <div class="home-hero">
+    <div class="home-left">
+      <p class="eyebrow"><span data-no="Portfolio · 2024" data-en="Portfolio · 2024">Portfolio · 2024</span></p>
+      <h1 class="name">Julie<br><em>Ruud</em></h1>
+      <p class="title-line"><span data-no="BSc Realfag (Informatikk) — Universitetet i Oslo" data-en="BSc Science (Informatics) — University of Oslo">BSc Realfag (Informatikk) — Universitetet i Oslo</span></p>
+      <p class="bio"><span data-no="Informatikkstudent med bakgrunn i UX-design, informasjonssikkerhet og digitale systemer. Interessert i cybersikkerhet, menneskesentrert teknologi og digitalisering." data-en="Informatics graduate with a background in UX design, information security, and digital systems. Particularly interested in cybersecurity, human-centered technology, and digitalization.">Informatikkstudent med bakgrunn i UX-design, informasjonssikkerhet og digitale systemer. Interessert i cybersikkerhet, menneskesentrert teknologi og digitalisering.</span></p>
+      <div class="home-ctas">
+        <button class="btn-primary" onclick="showPage('projects')"><span data-no="Se prosjekter" data-en="View projects">Se prosjekter</span></button>
+        <button class="btn-secondary" onclick="showPage('about')"><span data-no="Om meg" data-en="About me">Om meg</span></button>
+      </div>
+    </div>
+    <div class="home-right">
+      <div class="home-right-glow"></div>
+      <div class="skills-sidebar">
+        <div>
+          <p class="skill-group-label"><span data-no="Tekniske ferdigheter" data-en="Technical Skills">Tekniske ferdigheter</span></p>
+          <div class="skill-tags">
+            <span class="skill-tag">UX Design</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Kotlin</span>
+            <span class="skill-tag">Informasjonssikkerhet</span>
+            <span class="skill-tag">GDPR</span>
+            <span class="skill-tag">Databaser</span>
+            <span class="skill-tag">Digital Governance</span>
+          </div>
+        </div>
+        <div>
+          <p class="skill-group-label"><span data-no="Kontakt" data-en="Contact">Kontakt</span></p>
+          <div class="contact-row">
+            <div class="contact-item">
+              <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <a href="mailto:julie.ruud01@gmail.com">julie.ruud01@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span>+47 95 44 54 76</span>
+            </div>
+            <div class="contact-item">
+              <svg class="contact-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <a href="https://www.linkedin.com/in/julie-ruud-32a14a207/" target="_blank">linkedin.com/in/julie-ruud</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT PAGE ============ -->
+<div id="page-about" class="page">
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="eyebrow" style="opacity:1;animation:none"><span data-no="Om meg" data-en="About me">Om meg</span></p>
+      <h2 class="about-name">Julie<br><em>Ruud</em></h2>
+      <p class="about-title"><span data-no="BSc Realfag (Informatikk) · UiO · 2025" data-en="BSc Science (Informatics) · UiO · 2025">BSc Realfag (Informatikk) · UiO · 2025</span></p>
+      <div class="about-contacts">
+        <div class="about-contact-item">
+          <svg style="width:16px;height:16px;color:var(--muted);flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <a href="mailto:julie.ruud01@gmail.com">julie.ruud01@gmail.com</a>
+        </div>
+        <div class="about-contact-item">
+          <svg style="width:16px;height:16px;color:var(--muted);flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>+47 95 44 54 76</span>
+        </div>
+        <div class="about-contact-item">
+          <svg style="width:16px;height:16px;color:var(--muted);flex-shrink:0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <a href="https://www.linkedin.com/in/julie-ruud-32a14a207/" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="font-size:11px">Norsk</span>
+        <span class="skill-tag" style="font-size:11px">Engelsk</span>
+        <span class="skill-tag" style="font-size:11px">Fransk (begrenset)</span>
+      </div>
+    </div>
+
+    <div class="about-right">
+
+      <div class="about-section fade-in">
+        <p class="section-label"><span data-no="Profil" data-en="Profile">Profil</span></p>
+        <p class="about-bio-text"><span data-no="Student ved Universitetet i Oslo med BSc i realfag, med fokus på informatikk (2025). Faglig erfaring innen UX-design, informasjonssikkerhet, objektorientert programmering og digitale systemer." data-en="Graduate of the University of Oslo with a BSc in Science, majoring in Informatics (2025). Academic background in UX design, information security, object-oriented programming, and digital systems.">Student ved Universitetet i Oslo med BSc i realfag, med fokus på informatikk (2025). Faglig erfaring innen UX-design, informasjonssikkerhet, objektorientert programmering og digitale systemer.</span></p>
+        <p class="about-bio-text"><span data-no="Særlig interessert i cybersikkerhet, menneskesentrert teknologi og digitalisering. Kombinerer analytisk fundament med ledererfaring, strukturert arbeidsmetodikk og tydelig kommunikasjon." data-en="Particularly interested in cybersecurity, human-centered technology, and digitalization. Combines an analytical foundation with leadership experience, structured work methods, and clear communication skills.">Særlig interessert i cybersikkerhet, menneskesentrert teknologi og digitalisering. Kombinerer analytisk fundament med ledererfaring, strukturert arbeidsmetodikk og tydelig kommunikasjon.</span></p>
+      </div>
+
+      <div class="about-section fade-in">
+        <p class="section-label"><span data-no="Utdanning" data-en="Education">Utdanning</span></p>
+        <div class="edu-item">
+          <p class="edu-degree"><span data-no="BSc Realfag — Informatikk" data-en="Bachelor of Science — Informatics">BSc Realfag — Informatikk</span></p>
+          <p class="edu-school"><span data-no="Universitetet i Oslo" data-en="University of Oslo">Universitetet i Oslo</span></p>
+          <p class="edu-period">2022 – 2025</p>
+          <p class="edu-desc"><span data-no="Grad i realfag med fordypning i informatikk. Fokus på UX-design, informatikk og informasjonssikkerhet." data-en="Science degree with a major in Informatics. Focus areas include UX design, computer science, and information security.">Grad i realfag med fordypning i informatikk. Fokus på UX-design, informatikk og informasjonssikkerhet.</span></p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-degree"><span data-no="Samfunnsøkonomi — coursework" data-en="Social Economics — coursework">Samfunnsøkonomi — coursework</span></p>
+          <p class="edu-school"><span data-no="Universitetet i Oslo" data-en="University of Oslo">Universitetet i Oslo</span></p>
+          <p class="edu-period">2020 – 2022</p>
+          <p class="edu-desc"><span data-no="Enkeltemner innen handelsteori, makro- og mikroøkonomi. Ikke en fullstendig grad." data-en="Coursework in trade theory, macroeconomics, and microeconomics. Not a completed degree.">Enkeltemner innen handelsteori, makro- og mikroøkonomi. Ikke en fullstendig grad.</span></p>
+        </div>
+      </div>
+
+      <div class="about-section fade-in">
+        <p class="section-label"><span data-no="Arbeidserfaring" data-en="Work Experience">Arbeidserfaring</span></p>
+        <div class="exp-item">
+          <div class="exp-header">
+            <p class="exp-title"><span data-no="Vikarlærer" data-en="Substitute Teacher">Vikarlærer</span></p>
+            <p class="exp-date">2026 – <span data-no="nå" data-en="present">nå</span></p>
+          </div>
+          <p class="exp-org"><span data-no="Harestua Ungdomsskole" data-en="Harestua Ungdomsskole">Harestua Ungdomsskole</span></p>
+          <p class="exp-desc"><span data-no="Underviser og støtter elever på tvers av fag og nivåer. Kommuniserer komplekse konsepter tydelig og strukturert." data-en="Teach and support students across subjects and learning levels. Communicate complex concepts clearly and in a structured way.">Underviser og støtter elever på tvers av fag og nivåer. Kommuniserer komplekse konsepter tydelig og strukturert.</span></p>
+        </div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <p class="exp-title"><span data-no="Bordtennistrenner" data-en="Table Tennis Coach">Bordtennistrenner</span></p>
+            <p class="exp-date">2022 – <span data-no="nå" data-en="present">nå</span></p>
+          </div>
+          <p class="exp-org">Oslo Table Tennis Club</p>
+          <p class="exp-desc"><span data-no="Planlegger og leder strukturerte ukentlige treningsprogram for barn og voksne. Tilpasser opplegg til deltakere med ulike behov og ferdighetsnivåer." data-en="Plan and lead structured weekly training programs for children and adults. Adapt programs to participants with different needs and skill levels, applying systematic feedback and progression methods.">Planlegger og leder strukturerte ukentlige treningsprogram for barn og voksne. Tilpasser opplegg til deltakere med ulike behov og ferdighetsnivåer.</span></p>
+        </div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <p class="exp-title"><span data-no="Para-bordtennistrenner" data-en="Para Table Tennis Coach">Para-bordtennistrenner</span></p>
+            <p class="exp-date">2023 – 2024</p>
+          </div>
+          <p class="exp-org"><span data-no="Norges Bordtennisforbund" data-en="Norwegian Table Tennis Association">Norges Bordtennisforbund</span></p>
+          <p class="exp-desc"><span data-no="Tilpasset trening for barn med særskilte behov. Planla og gjennomførte ukentlige treninger, treningsleirer og arrangementer." data-en="Developed adapted table tennis training for children with special needs. Planned and led weekly practices, training camps, and competitive events.">Tilpasset trening for barn med særskilte behov. Planla og gjennomførte ukentlige treninger, treningsleirer og arrangementer.</span></p>
+        </div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <p class="exp-title"><span data-no="Bordtennistrenner" data-en="Table Tennis Coach">Bordtennistrenner</span></p>
+            <p class="exp-date">2016 – 2020</p>
+          </div>
+          <p class="exp-org">Harestua <span data-no="Idrettslag" data-en="Sports Club">Idrettslag</span></p>
+          <p class="exp-desc"><span data-no="Bredere organisasjonsrolle i tillegg til treneransvar — deltok på turneringer, fulgte opp spillere tett og brukte kreative løsninger for utvikling og skadeforebygging." data-en="Broader organizational role alongside coaching — participated in tournaments, followed players closely, and applied creative solutions for player improvement and injury prevention.">Bredere organisasjonsrolle i tillegg til treneransvar — deltok på turneringer, fulgte opp spillere tett og brukte kreative løsninger for utvikling og skadeforebygging.</span></p>
+        </div>
+      </div>
+
+      <div class="about-section fade-in">
+        <p class="section-label"><span data-no="Ferdigheter" data-en="Skills">Ferdigheter</span></p>
+        <div class="skills-grid">
+          <div class="skills-group">
+            <p class="skills-group-title"><span data-no="Teknisk" data-en="Technical">Teknisk</span></p>
+            <div class="skill-list">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">Java</span>
+              <span class="skill-pill">Kotlin</span>
+              <span class="skill-pill">UX / IxD</span>
+              <span class="skill-pill"><span data-no="Databaser" data-en="Databases">Databaser</span></span>
+              <span class="skill-pill"><span data-no="Informasjonssikkerhet" data-en="Information Security">Informasjonssikkerhet</span></span>
+              <span class="skill-pill">GDPR</span>
+              <span class="skill-pill">Digital Governance</span>
+            </div>
+          </div>
+          <div class="skills-group">
+            <p class="skills-group-title"><span data-no="Profesjonelt" data-en="Professional">Profesjonelt</span></p>
+            <div class="skill-list">
+              <span class="skill-pill"><span data-no="Analytisk tenkning" data-en="Analytical Thinking">Analytisk tenkning</span></span>
+              <span class="skill-pill"><span data-no="Strukturert arbeid" data-en="Structured Work Approach">Strukturert arbeid</span></span>
+              <span class="skill-pill"><span data-no="Tilpasningsevne" data-en="Adaptability">Tilpasningsevne</span></span>
+              <span class="skill-pill"><span data-no="Lederskap" data-en="Leadership">Lederskap</span></span>
+              <span class="skill-pill"><span data-no="Formidling" data-en="Communication">Formidling</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROJECTS PAGE ============ -->
+<div id="page-projects" class="page">
+  <div class="projects-header fade-in">
+    <p class="eyebrow" style="opacity:1;animation:none"><span data-no="Prosjekter" data-en="Projects">Prosjekter</span></p>
+    <h2><span data-no="Faglig arbeid &" data-en="Academic work &">Faglig arbeid &</span><br><span data-no="studentprosjekter" data-en="student projects">studentprosjekter</span></h2>
+  </div>
+  <div class="projects-list">
+    <div class="project-row fade-in" onclick="showProjectDetail('pra')">
+      <span class="project-num">01</span>
+      <div class="project-info">
+        <p class="project-title"><span data-no="IT i organisasjoner — PRA Group" data-en="IT in Organizations — PRA Group">IT i organisasjoner — PRA Group</span></p>
+        <p class="project-sub"><span data-no="Informasjonsinfrastruktur, digital transformasjon og endringsstrategier" data-en="Information infrastructure, digital transformation and change strategies">Informasjonsinfrastruktur, digital transformasjon og endringsstrategier</span></p>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">IT Systems</span>
+        <span class="project-tag">GDPR</span>
+        <span class="project-tag"><span data-no="Intervjustudie" data-en="Interview Study">Intervjustudie</span></span>
+      </div>
+      <span class="project-arrow">→</span>
+    </div>
+
+    <div class="project-row fade-in" onclick="showProjectDetail('gol')">
+      <span class="project-num">02</span>
+      <div class="project-info">
+        <p class="project-title"><span data-no="Game of Life — Python & Java" data-en="Game of Life — Python & Java">Game of Life — Python & Java</span></p>
+        <p class="project-sub"><span data-no="Celleautomat simulering implementert i to programmeringsspråk" data-en="Cellular automaton simulation implemented in two programming languages">Celleautomat simulering implementert i to programmeringsspråk</span></p>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Java</span>
+        <span class="project-tag">OOP</span>
+      </div>
+      <span class="project-arrow">→</span>
+    </div>
+
+    <div class="project-row fade-in" onclick="showProjectDetail('ux')">
+      <span class="project-num">03</span>
+      <div class="project-info">
+        <p class="project-title"><span data-no="UX — Behovskartlegging, bevegelseshemming" data-en="UX — Needs Research, Mobility Impairment">UX — Behovskartlegging, bevegelseshemming</span></p>
+        <p class="project-sub"><span data-no="Brukersentrert design og behovsanalyse for bruker med nedsatt bevegelighet" data-en="User-centered design and needs analysis for a user with reduced mobility">Brukersentrert design og behovsanalyse for bruker med nedsatt bevegelighet</span></p>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">UX Research</span>
+        <span class="project-tag"><span data-no="Intervju" data-en="Interview">Intervju</span></span>
+        <span class="project-tag"><span data-no="Prototype" data-en="Prototype">Prototype</span></span>
+      </div>
+      <span class="project-arrow">→</span>
+    </div>
+
+    <div class="project-row fade-in" onclick="showProjectDetail('helsekort')">
+      <span class="project-num">04</span>
+      <div class="project-info">
+        <p class="project-title"><span data-no="Digitalt Helsekort for Gravide" data-en="Digital Health Record for Pregnant Women">Digitalt Helsekort for Gravide</span></p>
+        <p class="project-sub"><span data-no="Konseptutvikling for digital informasjonsflyt i svangerskapsomsorgen — nå under innføring i Norge" data-en="Concept development for digital information flow in maternity care — now being implemented in Norway">Konseptutvikling for digital informasjonsflyt i svangerskapsomsorgen — nå under innføring i Norge</span></p>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">UX</span>
+        <span class="project-tag"><span data-no="Digital helse" data-en="Digital Health">Digital helse</span></span>
+        <span class="project-tag">FINF1001</span>
+      </div>
+      <span class="project-arrow">→</span>
+    </div>
+
+    <div class="project-row fade-in" onclick="showProjectDetail('ohmtanke')">
+      <span class="project-num">05</span>
+      <div class="project-info">
+        <p class="project-title"><span data-no="Ohmtanke — Velferdsteknologi" data-en="Ohmtanke — Welfare Technology">Ohmtanke — Velferdsteknologi</span></p>
+        <p class="project-sub"><span data-no="Bruksorientert design og Arduino-prototype for utvidet menneskelig handlingsrom" data-en="User-oriented design and Arduino prototype for extending human capability">Bruksorientert design og Arduino-prototype for utvidet menneskelig handlingsrom</span></p>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Arduino</span>
+        <span class="project-tag">UX Research</span>
+        <span class="project-tag">IN1060</span>
+      </div>
+      <span class="project-arrow">→</span>
+    </div>
+
+    <div class="project-row fade-in" style="opacity:0.35;pointer-events:none">
+      <span class="project-num">06</span>
+      <div class="project-info">
+        <p class="project-title"><span data-no="Kommer snart" data-en="Coming soon">Kommer snart</span></p>
+        <p class="project-sub"><span data-no="Legg til ditt neste prosjekt her" data-en="Add your next project here">Legg til ditt neste prosjekt her</span></p>
+      </div>
+      <div class="project-tags"><span class="project-tag">—</span></div>
+      <span class="project-arrow">→</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROJECT DETAIL: PRA ============ -->
+<div id="page-project-detail" class="page">
+  <button class="back-btn" onclick="showPage('projects')">← <span data-no="Tilbake til prosjekter" data-en="Back to projects">Tilbake til prosjekter</span></button>
+  <div style="padding: 40px 60px 80px; max-width: 900px;">
+    <div style="margin-bottom: 48px;">
+      <p class="eyebrow" style="opacity:1;animation:none;margin-bottom:16px">Gruppe 15 · IN-fag · UiO · 2024</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,56px);font-weight:300;line-height:1.1;color:var(--text);margin-bottom:16px"><span data-no="IT i organisasjoner —" data-en="IT in Organizations —">IT i organisasjoner —</span><br><em style="font-style:italic;color:var(--accent)">PRA Group</em></h2>
+      <p style="font-size:16px;color:var(--subtle);max-width:640px;line-height:1.9"><span data-no="Et semesterprosjekt der vi undersøkte informasjonsinfrastruktur, digital transformasjon og endringsstrategier i PRA Group Norge — en av verdens største aktører i inkassobransjen." data-en="A semester project examining information infrastructure, digital transformation, and change strategies at PRA Group Norway — one of the world's largest players in the debt collection industry.">Et semesterprosjekt der vi undersøkte informasjonsinfrastruktur, digital transformasjon og endringsstrategier i PRA Group Norge — en av verdens største aktører i inkassobransjen.</span></p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:64px">
+      <div style="background:var(--bg);padding:28px 24px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Metode" data-en="Method">Metode</span></p>
+        <p style="font-size:15px;font-weight:500;color:var(--text)"><span data-no="3 kvalitative intervjuer" data-en="3 qualitative interviews">3 kvalitative intervjuer</span></p>
+      </div>
+      <div style="background:var(--bg);padding:28px 24px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Innleveringer" data-en="Deliverables">Innleveringer</span></p>
+        <p style="font-size:15px;font-weight:500;color:var(--text)"><span data-no="4 rapporter" data-en="4 reports">4 rapporter</span></p>
+      </div>
+      <div style="background:var(--bg);padding:28px 24px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Periode" data-en="Period">Periode</span></p>
+        <p style="font-size:15px;font-weight:500;color:var(--text)"><span data-no="Februar – Mai 2024" data-en="February – May 2024">Februar – Mai 2024</span></p>
+      </div>
+    </div>
+    <div style="margin-bottom:48px">
+      <p class="section-label"><span data-no="Sentrale funn" data-en="Key findings">Sentrale funn</span></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px">
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-family:'DM Mono',monospace;font-size:28px;font-weight:300;color:var(--border);margin-bottom:12px">01</p>
+          <p style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:8px"><span data-no="Installert base som fundament" data-en="Installed base as foundation">Installert base som fundament</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Microsoft Office og Nova definerer hvilke andre systemer som kan tas i bruk. 60–80 % av behovet dekkes av fagsystemet." data-en="Microsoft Office and Nova define which other systems can be adopted. 60–80% of needs are covered by the core system.">Microsoft Office og Nova definerer hvilke andre systemer som kan tas i bruk. 60–80 % av behovet dekkes av fagsystemet.</span></p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-family:'DM Mono',monospace;font-size:28px;font-weight:300;color:var(--border);margin-bottom:12px">02</p>
+          <p style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:8px"><span data-no="GDPR som infrastrukturdriver" data-en="GDPR as infrastructure driver">GDPR som infrastrukturdriver</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="GDPR-innføringen i 2018 tvang frem massive endringer og påvirker fortsatt valg av systemer og leverandører." data-en="GDPR's introduction in 2018 forced massive changes and continues to shape system and vendor choices.">GDPR-innføringen i 2018 tvang frem massive endringer og påvirker fortsatt valg av systemer og leverandører.</span></p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-family:'DM Mono',monospace;font-size:28px;font-weight:300;color:var(--border);margin-bottom:12px">03</p>
+          <p style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:8px"><span data-no="Heavyweight mot lightweight" data-en="Heavyweight toward lightweight">Heavyweight mot lightweight</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="PRA er heavyweight, med pågående migrering mot microservices — men vil trolig aldri bli fullt lightweight." data-en="PRA is heavyweight, with an ongoing migration toward microservices — but will likely never become fully lightweight.">PRA er heavyweight, med pågående migrering mot microservices — men vil trolig aldri bli fullt lightweight.</span></p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-family:'DM Mono',monospace;font-size:28px;font-weight:300;color:var(--border);margin-bottom:12px">04</p>
+          <p style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:8px"><span data-no="Sosioteknisk transformasjon" data-en="Sociotechnical transformation">Sosioteknisk transformasjon</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="IT-miljøskiftet er et IT-change på kort sikt, men forventes å bli en technochange som endrer arbeidsroller over tid." data-en="The IT environment shift is an IT-change in the short term, but is expected to become a technochange altering work roles over time.">IT-miljøskiftet er et IT-change på kort sikt, men forventes å bli en technochange som endrer arbeidsroller over tid.</span></p>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--surface2);border-left:3px solid var(--accent);padding:28px 32px;border-radius:0 8px 8px 0;margin-bottom:48px">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--text);line-height:1.6;margin-bottom:12px">«Software er ferskvare, så det som er riktig i dag er ikke nødvendigvis det som er riktig i morgen.»</p>
+      <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.08em">— <span data-no="Nordisk IT-sjef, PRA Group" data-en="Nordic IT Director, PRA Group">Nordisk IT-sjef, PRA Group</span></p>
+    </div>
+    <div>
+      <p class="section-label"><span data-no="Teorier anvendt" data-en="Theory applied">Teorier anvendt</span></p>
+      <div style="margin-top:16px">
+        <div style="border-top:1px solid var(--border);padding:20px 0"><p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:6px">Installert base · Aanestad et al., 2017</p><p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Eksisterende systemer låser fremtidige valg." data-en="Existing systems lock in future choices.">Eksisterende systemer låser fremtidige valg.</span></p></div>
+        <div style="border-top:1px solid var(--border);padding:20px 0"><p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:6px">Technochange · Barthel & Hess, 2020</p><p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Digital transformasjon som kombinerer teknologisk og organisatorisk endring." data-en="Digital transformation combining technological and organisational change.">Digital transformasjon som kombinerer teknologisk og organisatorisk endring.</span></p></div>
+        <div style="border-top:1px solid var(--border);padding:20px 0"><p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:6px">Path dependency · Hanseth & Lyytinen, 2010</p><p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Tidlige valg begrenser fremtidige muligheter." data-en="Early choices constrain future options.">Tidlige valg begrenser fremtidige muligheter.</span></p></div>
+        <div style="border-top:1px solid var(--border);padding:20px 0"><p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:6px">Bootstrapping · Hanseth & Aanestad, 2003</p><p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Testbrukere evaluerer løsninger før bred utrulling." data-en="Test users evaluate solutions before broad rollout.">Testbrukere evaluerer løsninger før bred utrulling.</span></p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROJECT DETAIL: GAME OF LIFE ============ -->
+<div id="page-project-gol" class="page">
+  <button class="back-btn" onclick="showPage('projects')">← <span data-no="Tilbake til prosjekter" data-en="Back to projects">Tilbake til prosjekter</span></button>
+  <div style="padding:40px 60px 80px;max-width:900px">
+    <div style="margin-bottom:48px">
+      <p class="eyebrow" style="opacity:1;animation:none;margin-bottom:16px">IN1000 / IN1010 · UiO · 2022–2023</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,56px);font-weight:300;line-height:1.1;color:var(--text);margin-bottom:16px">Game of Life —<br><em style="font-style:italic;color:var(--accent)">Python & Java</em></h2>
+      <p style="font-size:16px;color:var(--subtle);max-width:640px;line-height:1.9"><span data-no="Implementering av Conway's Game of Life to ganger — først i Python, deretter i Java. Prosjektet demonstrerer objektorientert programmering, testing og simulering av cellulære automater." data-en="Implementation of Conway's Game of Life twice — first in Python, then in Java. The project demonstrates object-oriented programming, unit testing, and cellular automaton simulation.">Implementering av Conway's Game of Life to ganger — først i Python, deretter i Java. Prosjektet demonstrerer objektorientert programmering, testing og simulering av cellulære automater.</span></p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:64px">
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Språk" data-en="Languages">Språk</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)">Python + Java</p>
+      </div>
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Klasser" data-en="Classes">Klasser</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)">Celle, Rutenett, Verden</p>
+      </div>
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Testing" data-en="Testing">Testing</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)"><span data-no="Enhetstester for alle klasser" data-en="Unit tests for all classes">Enhetstester for alle klasser</span></p>
+      </div>
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Emne" data-en="Course">Emne</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)">IN1000 + IN1010</p>
+      </div>
+    </div>
+
+    <div style="margin-bottom:48px">
+      <p class="section-label"><span data-no="Hva er Game of Life?" data-en="What is Game of Life?">Hva er Game of Life?</span></p>
+      <p style="font-size:15px;color:var(--subtle);line-height:1.9;margin-top:16px;max-width:680px"><span data-no="Conway's Game of Life er en celleautomat der celler på et rutenett lever eller dør basert på enkle regler om antall levende naboer. Det er et selvspillende system — ingen brukerinput etter oppstart." data-en="Conway's Game of Life is a cellular automaton where cells on a grid live or die based on simple rules about the number of living neighbours. It is a zero-player game — no user input after initialisation.">Conway's Game of Life er en celleautomat der celler på et rutenett lever eller dør basert på enkle regler om antall levende naboer. Det er et selvspillende system — ingen brukerinput etter oppstart.</span></p>
+    </div>
+
+    <div style="margin-bottom:48px">
+      <p class="section-label"><span data-no="Arkitektur & regler" data-en="Architecture & rules">Arkitektur & regler</span></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px">
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:10px">Celle</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Holder status (levende/død), liste over naboer og antall levende naboer. Oppdaterer sin egen status basert på spillereglene." data-en="Holds status (alive/dead), a list of neighbours, and the living neighbour count. Updates its own status based on the game rules.">Holder status (levende/død), liste over naboer og antall levende naboer. Oppdaterer sin egen status basert på spillereglene.</span></p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:10px">Rutenett</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="2D-grid av celler. Fyller med tilfeldige starttilstander, kobler naboer og tegner rutenettet til konsoll." data-en="2D grid of cells. Populates with random initial states, links neighbours, and renders the grid to the console.">2D-grid av celler. Fyller med tilfeldige starttilstander, kobler naboer og tegner rutenettet til konsoll.</span></p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:10px">Verden</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Orkestrerer simuleringen — teller generasjoner, kaller tell_levende_naboer() og oppdater_status() i riktig rekkefølge for alle celler." data-en="Orchestrates the simulation — counts generations, and calls tellLevendeNaboer() and oppdaterStatus() in the correct order across all cells.">Orkestrerer simuleringen — teller generasjoner, kaller tell_levende_naboer() og oppdater_status() i riktig rekkefølge for alle celler.</span></p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:10px"><span data-no="Spilleregler" data-en="Game rules">Spilleregler</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Levende celle med 2–3 naboer overlever. Med færre dør den (underpopulasjon), med flere dør den (overpopulasjon). Død celle med nøyaktig 3 naboer blir levende (reproduksjon)." data-en="A living cell with 2–3 neighbours survives. Fewer means death (underpopulation), more means death (overpopulation). A dead cell with exactly 3 neighbours becomes alive (reproduction).">Levende celle med 2–3 naboer overlever. Med færre dør den (underpopulasjon), med flere dør den (overpopulasjon). Død celle med nøyaktig 3 naboer blir levende (reproduksjon).</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-label"><span data-no="Python vs. Java" data-en="Python vs. Java">Python vs. Java</span></p>
+      <div style="margin-top:16px">
+        <div style="border-top:1px solid var(--border);padding:20px 0;display:grid;grid-template-columns:120px 1fr;gap:24px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);padding-top:2px">Python</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Dynamisk typing, listebasert datastruktur for naboer, enklere syntaks. Tester skrevet med assert-statements." data-en="Dynamic typing, list-based neighbour structure, simpler syntax. Tests written with assert statements.">Dynamisk typing, listebasert datastruktur for naboer, enklere syntaks. Tester skrevet med assert-statements.</span></p>
+        </div>
+        <div style="border-top:1px solid var(--border);padding:20px 0;display:grid;grid-template-columns:120px 1fr;gap:24px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);padding-top:2px">Java</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Statisk typing, fast array-størrelse for naboer (maks 8). Mer eksplisitt typedefinisjon og klassestruktur. Tester med egne sjekk-metoder." data-en="Static typing, fixed-size neighbour array (max 8). More explicit type definitions and class structure. Tests written with custom check methods.">Statisk typing, fast array-størrelse for naboer (maks 8). Mer eksplisitt typedefinisjon og klassestruktur. Tester med egne sjekk-metoder.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROJECT DETAIL: UX MOBILITY ============ -->
+<div id="page-project-ux" class="page">
+  <button class="back-btn" onclick="showPage('projects')">← <span data-no="Tilbake til prosjekter" data-en="Back to projects">Tilbake til prosjekter</span></button>
+  <div style="padding:40px 60px 80px;max-width:900px">
+    <div style="margin-bottom:48px">
+      <p class="eyebrow" style="opacity:1;animation:none;margin-bottom:16px">IN1050 · UiO · 2022</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,56px);font-weight:300;line-height:1.1;color:var(--text);margin-bottom:16px"><span data-no="UX — Behov ved" data-en="UX — Needs of a user">UX — Behov ved</span><br><em style="font-style:italic;color:var(--accent)"><span data-no="bevegelseshemming" data-en="with mobility impairment">bevegelseshemming</span></em></h2>
+      <p style="font-size:16px;color:var(--subtle);max-width:640px;line-height:1.9"><span data-no="Et brukersentrert designprosjekt der jeg kartla behov hos en bruker med nedsatt bevegelighet, gjennomførte intervjuer, utviklet prototyper og evaluerte disse med brukere fra målgruppen." data-en="A user-centered design project in which I mapped the needs of a user with reduced mobility, conducted interviews, developed prototypes, and evaluated them with participants from the target group.">Et brukersentrert designprosjekt der jeg kartla behov hos en bruker med nedsatt bevegelighet, gjennomførte intervjuer, utviklet prototyper og evaluerte disse med brukere fra målgruppen.</span></p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:64px">
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Metode" data-en="Method">Metode</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)"><span data-no="Intervju, observasjon, prototyping" data-en="Interview, observation, prototyping">Intervju, observasjon, prototyping</span></p>
+      </div>
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Leveranser" data-en="Deliverables">Leveranser</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)"><span data-no="4 obligatoriske oppgaver" data-en="4 graded assignments">4 obligatoriske oppgaver</span></p>
+      </div>
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Emne" data-en="Course">Emne</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)">IN1050 — UX</p>
+      </div>
+    </div>
+
+    <div style="margin-bottom:48px">
+      <p class="section-label"><span data-no="Prosess" data-en="Process">Prosess</span></p>
+      <div style="margin-top:24px">
+        <div style="display:flex;gap:0;margin-bottom:32px">
+          <div style="flex:1;padding:24px;background:var(--surface);border:1px solid var(--border);border-right:none">
+            <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:.1em">01 — <span data-no="FORSTÅ" data-en="UNDERSTAND">FORSTÅ</span></p>
+            <p style="font-size:13px;color:var(--subtle);line-height:1.7"><span data-no="Pilotintervju og hovedintervju med verge og bruker. Kartla tre kjernnebehov: kommunikasjon, bevegelsesfrihet og bedre informasjonsflyt for fagpersonell." data-en="Pilot and main interviews with carer and user. Identified three core needs: communication, freedom of movement, and better information flow for healthcare professionals.">Pilotintervju og hovedintervju med verge og bruker. Kartla tre kjernnebehov: kommunikasjon, bevegelsesfrihet og bedre informasjonsflyt for fagpersonell.</span></p>
+          </div>
+          <div style="flex:1;padding:24px;background:var(--surface);border:1px solid var(--border);border-right:none">
+            <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:.1em">02 — <span data-no="DEFINERE" data-en="DEFINE">DEFINERE</span></p>
+            <p style="font-size:13px;color:var(--subtle);line-height:1.7"><span data-no="Utledet funksjonelle og ikke-funksjonelle krav. Laget scenarier (pluss/minus og problemscenario) for å kommunisere brukerens situasjon." data-en="Derived functional and non-functional requirements. Created scenarios (plus/minus and problem scenarios) to communicate the user's situation.">Utledet funksjonelle og ikke-funksjonelle krav. Laget scenarier (pluss/minus og problemscenario) for å kommunisere brukerens situasjon.</span></p>
+          </div>
+          <div style="flex:1;padding:24px;background:var(--surface);border:1px solid var(--border)">
+            <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:.1em">03 — <span data-no="EVALUERE" data-en="EVALUATE">EVALUERE</span></p>
+            <p style="font-size:13px;color:var(--subtle);line-height:1.7"><span data-no="Brukbarhetstesting av prototype med deltakere fra målgruppen. Kognitiv gjennomgang med eksperter. Identifiserte forbedringspotensialer." data-en="Usability testing of prototype with participants from the target group. Cognitive walkthrough with experts. Identified areas for improvement.">Brukbarhetstesting av prototype med deltakere fra målgruppen. Kognitiv gjennomgang med eksperter. Identifiserte forbedringspotensialer.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-label"><span data-no="Sentrale begreper anvendt" data-en="Key concepts applied">Sentrale begreper anvendt</span></p>
+      <div style="margin-top:16px">
+        <div style="border-top:1px solid var(--border);padding:20px 0;display:grid;grid-template-columns:180px 1fr;gap:24px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);padding-top:2px">UCD</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Brukeren var involvert gjennom hele prosessen — fra datainnsamling til evaluering av prototype." data-en="The user was involved throughout the entire process — from data collection to prototype evaluation.">Brukeren var involvert gjennom hele prosessen — fra datainnsamling til evaluering av prototype.</span></p>
+        </div>
+        <div style="border-top:1px solid var(--border);padding:20px 0;display:grid;grid-template-columns:180px 1fr;gap:24px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);padding-top:2px">Affordance</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Designet ble vurdert etter hvor intuitivt det signaliserte sin bruk for målgruppen." data-en="The design was evaluated on how intuitively it communicated its intended use to the target group.">Designet ble vurdert etter hvor intuitivt det signaliserte sin bruk for målgruppen.</span></p>
+        </div>
+        <div style="border-top:1px solid var(--border);padding:20px 0;display:grid;grid-template-columns:180px 1fr;gap:24px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);padding-top:2px"><span data-no="Triangulering" data-en="Triangulation">Triangulering</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Kombinerte intervju, observasjon og brukbarhetstesting for å validere funn fra flere vinkler." data-en="Combined interview, observation, and usability testing to validate findings from multiple angles.">Kombinerte intervju, observasjon og brukbarhetstesting for å validere funn fra flere vinkler.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:48px">
+      <p class="section-label"><span data-no="Konklusjon — to prototyper" data-en="Conclusion — two prototypes">Konklusjon — to prototyper</span></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px">
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);margin-bottom:10px"><span data-no="Prototype 1 — Software / App" data-en="Prototype 1 — Software / App">Prototype 1 — Software / App</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="En app med sosiale medie-lignende funksjonalitet der brukeren kan oppdatere nære om hverdagen sin — slik at samtale er enklere mellom helsepersonell og pårørende. Viktig designhensyn: GDPR-samsvar og granulert tilgangskontroll over hvem som ser hva." data-en="An app with social-media-style functionality letting the user share updates about their daily life — making conversation easier with both healthcare staff and family. Key design consideration: GDPR compliance and granular access control over who sees what.">En app med sosiale medie-lignende funksjonalitet der brukeren kan oppdatere nære om hverdagen sin — slik at samtale er enklere mellom helsepersonell og pårørende. Viktig designhensyn: GDPR-samsvar og granulert tilgangskontroll over hvem som ser hva.</span></p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:10px"><span data-no="Prototype 2 — Hardware / Fysisk enhet" data-en="Prototype 2 — Hardware / Physical device">Prototype 2 — Hardware / Fysisk enhet</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="En fysisk boks i brukerens nærhet som gir brukeren kontrollen over å ta kontakt på egne premisser. Én berøring = vil prate. To berøringer = vil gjøre noe. Designet for å gi autonomi og redusere terskelen for sosial deltakelse." data-en="A physical device near the user that lets them initiate contact on their own terms. One tap = want to talk. Two taps = want to do something. Designed to give autonomy and lower the threshold for social participation.">En fysisk boks i brukerens nærhet som gir brukeren kontrollen over å ta kontakt på egne premisser. Én berøring = vil prate. To berøringer = vil gjøre noe. Designet for å gi autonomi og redusere terskelen for sosial deltakelse.</span></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ PROJECT DETAIL: DIGITALT HELSEKORT ============ -->
+<div id="page-project-helsekort" class="page">
+  <button class="back-btn" onclick="showPage('projects')">← <span data-no="Tilbake til prosjekter" data-en="Back to projects">Tilbake til prosjekter</span></button>
+  <div style="padding:40px 60px 80px;max-width:900px">
+    <div style="margin-bottom:48px">
+      <p class="eyebrow" style="opacity:1;animation:none;margin-bottom:16px">FINF1001 · <span data-no="Digital Forvaltning · UiO · 2023" data-en="Digital Governance · UiO · 2023">Digital Forvaltning · UiO · 2023</span></p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,56px);font-weight:300;line-height:1.1;color:var(--text);margin-bottom:16px"><span data-no="Digitalt Helsekort" data-en="Digital Health Record">Digitalt Helsekort</span><br><em style="font-style:italic;color:var(--accent)"><span data-no="for Gravide" data-en="for Pregnant Women">for Gravide</span></em></h2>
+      <p style="font-size:16px;color:var(--subtle);max-width:640px;line-height:1.9"><span data-no="Konseptutvikling og prototype for et digitalt helsekort i svangerskapsomsorgen — et verktøy for å forbedre informasjonsflyt mellom gravide, jordmødre og leger. Konseptet er siden blitt tatt videre og er nå under innføring i Norge." data-en="Concept development and prototype for a digital health record in maternity care — a tool to improve information flow between pregnant women, midwives, and doctors. The concept has since been taken further and is now being implemented in Norway.">Konseptutvikling og prototype for et digitalt helsekort i svangerskapsomsorgen — et verktøy for å forbedre informasjonsflyt mellom gravide, jordmødre og leger. Konseptet er siden blitt tatt videre og er nå under innføring i Norge.</span></p>
+    </div>
+
+    <!-- Update banner -->
+    <div style="background:rgba(78,140,255,0.08);border:1px solid rgba(78,140,255,0.25);border-radius:4px;padding:20px 24px;margin-bottom:48px;display:flex;gap:16px;align-items:flex-start">
+      <span style="font-size:18px;flex-shrink:0">🇳🇴</span>
+      <div>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px"><span data-no="Oppdatering" data-en="Update">Oppdatering</span></p>
+        <p style="font-size:13px;color:var(--subtle);line-height:1.8"><span data-no="Digitalt helsekort for gravide er nå under innføring i norsk helsesektor. Prosjektet vårt utforsket tidlig det samme designrommet — en påminnelse om at brukersentrerte løsninger finner veien til virkeligheten." data-en="A digital health record for pregnant women is now being rolled out in the Norwegian healthcare sector. Our project explored this same design space early on — a reminder that user-centred solutions do find their way into reality.">Digitalt helsekort for gravide er nå under innføring i norsk helsesektor. Prosjektet vårt utforsket tidlig det samme designrommet — en påminnelse om at brukersentrerte løsninger finner veien til virkeligheten.</span></p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:64px">
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Brukergruppe" data-en="User group">Brukergruppe</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)"><span data-no="Gravide kvinner og helsepersonell" data-en="Pregnant women & healthcare staff">Gravide kvinner og helsepersonell</span></p>
+      </div>
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Fokus" data-en="Focus">Fokus</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)"><span data-no="Informasjonsflyt, tilgjengelighet" data-en="Information flow, accessibility">Informasjonsflyt, tilgjengelighet</span></p>
+      </div>
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Emne" data-en="Course">Emne</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)">FINF1001 — <span data-no="Digital Forvaltning" data-en="Digital Governance">Digital Forvaltning</span></p>
+      </div>
+    </div>
+
+    <div style="margin-bottom:48px">
+      <p class="section-label"><span data-no="Problemstilling" data-en="Problem statement">Problemstilling</span></p>
+      <p style="font-size:15px;color:var(--subtle);line-height:1.9;margin-top:16px;max-width:680px"><span data-no="Det fysiske helsekortet for gravide er fragmentert — informasjon er spredt mellom pasient, fastlege, jordmor og sykehus uten en sømløs digital løsning. Prosjektet utforsket hvordan en app kunne samle denne informasjonen og gi alle parter tilgang til riktig data til riktig tid." data-en="The physical maternity health record is fragmented — information is scattered between patient, GP, midwife, and hospital with no seamless digital solution. The project explored how an app could consolidate this information and give all parties access to the right data at the right time.">Det fysiske helsekortet for gravide er fragmentert — informasjon er spredt mellom pasient, fastlege, jordmor og sykehus uten en sømløs digital løsning. Prosjektet utforsket hvordan en app kunne samle denne informasjonen og gi alle parter tilgang til riktig data til riktig tid.</span></p>
+    </div>
+
+    <div style="margin-bottom:48px">
+      <p class="section-label"><span data-no="Funn & innsikter" data-en="Findings & insights">Funn & innsikter</span></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px">
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:8px"><span data-no="Informasjonsbehov" data-en="Information needs">Informasjonsbehov</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Gravide ønsket oversikt over egne data, testresultater og timeavtaler — tilgjengelig når som helst." data-en="Pregnant women wanted easy access to their own data, test results, and appointments — available at any time.">Gravide ønsket oversikt over egne data, testresultater og timeavtaler — tilgjengelig når som helst.</span></p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:8px"><span data-no="Fagpersonell" data-en="Healthcare professionals">Fagpersonell</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Jordmødre og leger trengte rask tilgang til oppdatert pasientinformasjon på tvers av institusjoner." data-en="Midwives and doctors needed quick access to up-to-date patient information across institutions.">Jordmødre og leger trengte rask tilgang til oppdatert pasientinformasjon på tvers av institusjoner.</span></p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:8px"><span data-no="Trygghet & personvern" data-en="Safety & privacy">Trygghet & personvern</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Sensitive helsedata krever streng tilgangskontroll og tydelig kommunikasjon om hvem som ser hva." data-en="Sensitive health data requires strict access control and clear communication about who sees what.">Sensitive helsedata krever streng tilgangskontroll og tydelig kommunikasjon om hvem som ser hva.</span></p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:4px">
+          <p style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:8px"><span data-no="Brukervennlighet" data-en="Usability">Brukervennlighet</span></p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8"><span data-no="Løsningen måtte fungere for brukere med varierende digital kompetanse og i stressede situasjoner." data-en="The solution had to work for users with varying levels of digital literacy and in high-stress situations.">Løsningen måtte fungere for brukere med varierende digital kompetanse og i stressede situasjoner.</span></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ PROJECT DETAIL: OHMTANKE ============ -->
+<div id="page-project-ohmtanke" class="page">
+  <button class="back-btn" onclick="showPage('projects')">← <span data-no="Tilbake til prosjekter" data-en="Back to projects">Tilbake til prosjekter</span></button>
+  <div style="padding:40px 60px 80px;max-width:900px">
+    <div style="margin-bottom:48px">
+      <p class="eyebrow" style="opacity:1;animation:none;margin-bottom:16px">IN1060 · <span data-no="Bruksorientert design · UiO · 2023" data-en="User-Oriented Design · UiO · 2023">Bruksorientert design · UiO · 2023</span></p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,56px);font-weight:300;line-height:1.1;color:var(--text);margin-bottom:16px">Ohmtanke —<br><em style="font-style:italic;color:var(--accent)"><span data-no="Velferdsteknologi" data-en="Welfare Technology">Velferdsteknologi</span></em></h2>
+      <p style="font-size:16px;color:var(--subtle);max-width:640px;line-height:1.9"><span data-no="Prosjekt i bruksorientert design der vi designet og bygde en Arduino-basert prototype i temaet velferdsteknologi — å utvide menneskers evne og handlingsrom. Se prosjektsiden publisert av UiO for fullstendig dokumentasjon." data-en="A user-oriented design project in which we designed and built an Arduino-based prototype within the theme of welfare technology — extending human capability and agency. See the project page published by UiO for full documentation.">Prosjekt i bruksorientert design der vi designet og bygde en Arduino-basert prototype i temaet velferdsteknologi — å utvide menneskers evne og handlingsrom. Se prosjektsiden publisert av UiO for fullstendig dokumentasjon.</span></p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:48px">
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Tema" data-en="Theme">Tema</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)"><span data-no="Velferdsteknologi · på og av" data-en="Welfare technology · on and off">Velferdsteknologi · på og av</span></p>
+      </div>
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Teknologi" data-en="Technology">Teknologi</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)">Arduino</p>
+      </div>
+      <div style="background:var(--bg);padding:24px 20px">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Emne" data-en="Course">Emne</span></p>
+        <p style="font-size:14px;font-weight:500;color:var(--text)">IN1060</p>
+      </div>
+    </div>
+
+    <!-- External link card -->
+    <a href="https://www.uio.no/studier/emner/matnat/ifi/IN1060/v23/prosjekter-var-2023/ohmtanke/index.html"
+       target="_blank"
+       style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);padding:28px 32px;border-radius:4px;text-decoration:none;margin-bottom:48px;transition:border-color 0.2s;"
+       onmouseover="this.style.borderColor='var(--accent)'"
+       onmouseout="this.style.borderColor='var(--border)'">
+      <div>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><span data-no="Publisert av UiO" data-en="Published by UiO">Publisert av UiO</span></p>
+        <p style="font-size:16px;font-weight:500;color:var(--text);margin-bottom:4px">Ohmtanke — <span data-no="Prosjektside" data-en="Project page">Prosjektside</span></p>
+        <p style="font-size:13px;color:var(--muted)">uio.no · IN1060 · Vår 2023</p>
+      </div>
+      <span style="font-size:22px;color:var(--accent)">↗</span>
+    </a>
+
+    <div>
+      <p class="section-label"><span data-no="Om IN1060" data-en="About IN1060">Om IN1060</span></p>
+      <p style="font-size:15px;color:var(--subtle);line-height:1.9;margin-top:16px;max-width:680px"><span data-no="IN1060 Bruksorientert design er et emne der studentene planlegger og gjennomfører et fullstendig designprosjekt — fra brukerundersøkelse og behovskartlegging, til prototyping og evaluering — med og for en reell brukergruppe. Prosjektet presenteres muntlig, skriftlig og gjennom demonstrasjon." data-en="IN1060 User-Oriented Design is a course where students plan and execute a complete design project — from user research and needs mapping, to prototyping and evaluation — with and for a real user group. The project is presented orally, in writing, and through demonstration.">IN1060 Bruksorientert design er et emne der studentene planlegger og gjennomfører et fullstendig designprosjekt — fra brukerundersøkelse og behovskartlegging, til prototyping og evaluering — med og for en reell brukergruppe. Prosjektet presenteres muntlig, skriftlig og gjennom demonstrasjon.</span></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const pages = ['home', 'about', 'projects', 'project-detail', 'project-gol', 'project-ux', 'project-helsekort', 'project-ohmtanke'];
+  let currentLang = 'no';
+
+  function showPage(page) {
+    pages.forEach(p => {
+      const el = document.getElementById('page-' + p);
+      if (el) el.classList.remove('active');
+      const nav = document.getElementById('nav-' + p);
+      if (nav) nav.classList.remove('active');
+    });
+    const target = document.getElementById('page-' + page);
+    if (target) { target.classList.add('active'); window.scrollTo(0, 0); }
+    const navBtn = document.getElementById('nav-' + page);
+    if (navBtn) navBtn.classList.add('active');
+    if (['project-detail','project-gol','project-ux','project-helsekort','project-ohmtanke'].includes(page)) {
+      const projNav = document.getElementById('nav-projects');
+      if (projNav) projNav.classList.add('active');
+    }
+    setTimeout(() => { document.querySelectorAll('.fade-in').forEach(el => observer.observe(el)); }, 50);
+  }
+
+  function showProjectDetail(id) {
+    const map = { pra: 'project-detail', gol: 'project-gol', ux: 'project-ux', helsekort: 'project-helsekort', ohmtanke: 'project-ohmtanke' };
+    showPage(map[id] || 'project-detail');
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('lang-no').classList.toggle('active', lang === 'no');
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    document.getElementById('html-root').lang = lang;
+    document.querySelectorAll('[data-no][data-en]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
